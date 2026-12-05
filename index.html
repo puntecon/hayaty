@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
 <title>حياتي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f766e'/%3E%3Ctext y='74' x='50' font-size='60' text-anchor='middle' fill='%23ffe08a'%3E%E2%9C%93%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -42,7 +43,7 @@
   .ring .bg{stroke:rgba(255,255,255,.22)}
   .ring .fg{stroke:#ffe08a;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset .6s ease}
   .ring-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
-  .ring-label span{font-size:12px;font-weight:700;margin-top:3px}
+  .ring-label span{font-size:12px;font-weight:700;margin-top:0;align-self:center}
   .hero-stats{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1}
   .hs{flex:1;background:rgba(255,255,255,.14);border-radius:14px;padding:8px 6px;text-align:center;backdrop-filter:blur(2px)}
   .hs b{display:block;font-size:17px;font-weight:800}
@@ -207,9 +208,9 @@
           <button class="check" id="c_e" aria-label="سمعت فيديو">✓</button>
         </div>
         <div class="stepper">
-          <button data-step="e:-5">−</button>
-          <div class="val" id="e_v">15</div><div class="unit">دقيقة</div>
           <button data-step="e:5">+</button>
+          <div class="val" id="e_v">15</div><div class="unit">دقيقة</div>
+          <button data-step="e:-5">−</button>
         </div>
       </div>
 
@@ -227,9 +228,9 @@
           <div style="flex:1"><h2>قراءة كتاب</h2><div class="hint">الهدف صفحتين في اليوم</div></div>
         </div>
         <div class="stepper">
-          <button data-step="r:-1">−</button>
-          <div class="val" id="r_v">0</div><div class="unit">صفحة</div>
           <button data-step="r:1">+</button>
+          <div class="val" id="r_v">0</div><div class="unit">صفحة</div>
+          <button data-step="r:-1">−</button>
         </div>
       </div>
 
@@ -248,9 +249,9 @@
           <div style="flex:1"><h2>النوم والمياه</h2><div class="hint">نمت كام ساعة وشربت كام كوباية</div></div>
         </div>
         <div class="stepper" style="margin-bottom:8px">
-          <button data-step="s:-0.5">−</button>
-          <div class="val" id="s_v">0</div><div class="unit">ساعة نوم</div>
           <button data-step="s:0.5">+</button>
+          <div class="val" id="s_v">0</div><div class="unit">ساعة نوم</div>
+          <button data-step="s:-0.5">−</button>
         </div>
         <div class="drops" id="drops"></div>
         <div class="hint" style="text-align:center;margin-top:6px" id="w_hint">0 من 8 أكواب</div>
@@ -473,7 +474,10 @@
     $("scoreNum").textContent = sc;
     var ring = $("ringFg");
     ring.style.strokeDashoffset = String(264 - (264*sc/100));
-    $("streakNum").textContent = streak();
+    var stk = streak();
+    $("streakNum").textContent = stk;
+    var stLabel = document.querySelectorAll(".hs span")[0];
+    if(stLabel) stLabel.textContent = (stk===1) ? "يوم متتالي" : (stk===2 ? "يومين متتاليين" : "أيام متتالية");
     var pc=0; for(var i=0;i<5;i++) if(d.p[i]) pc++;
     $("prayNum").textContent = pc + "/5";
     $("moneyNum").textContent = fmt(dayTotal(d));
@@ -613,7 +617,9 @@
       total += t;
       dd.x.forEach(function(it){ byCat[it.c]=(byCat[it.c]||0)+ (Number(it.a)||0); });
     });
-    $("m_month_name").textContent = longDate(new Date()).replace(/^[^ ]+ /,"") ;
+    var MN=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    var now=new Date();
+    $("m_month_name").textContent = MN[now.getMonth()] + " " + now.getFullYear();
     $("m_total").textContent = fmt(total);
     var dayOfMonth = new Date().getDate();
     $("m_avg").textContent = fmt(total/Math.max(1,dayOfMonth));
@@ -731,7 +737,7 @@
 
   function greet(){
     var h=new Date().getHours();
-    var g = h<12 ? "صباح الخير يا ياسين" : h<18 ? "نهارك سعيد يا ياسين" : "مساء الخير يا ياسين";
+    var g = h<5 ? "سهران لسه يا ياسين؟" : h<12 ? "صباح الخير يا ياسين" : h<18 ? "نهارك سعيد يا ياسين" : "مساء الخير يا ياسين";
     $("greet").textContent=g;
     $("hdate").textContent=longDate(new Date());
   }
