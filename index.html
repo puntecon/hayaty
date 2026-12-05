@@ -339,7 +339,7 @@
   function todayKey(){return keyOf(new Date());}
   function dayKeyAgo(n){var d=new Date();d.setDate(d.getDate()-n);return keyOf(d);}
   function blank(){return {q:0,ql:"",e:0,em:15,p:[0,0,0,0,0],r:0,g:0,gt:[],gs:0,gset:0,gr:0,s:0,w:0,m:"",x:[],t:[],n:""};}
-  function day(k){k=k||todayKey(); if(!S.days[k])S.days[k]=blank(); var d=S.days[k]; if(!d.p)d.p=[0,0,0,0,0]; if(!d.x)d.x=[]; if(!d.t)d.t=[]; if(!d.gt)d.gt=[]; return d;}
+  function day(k){k=k||todayKey(); if(!S.days[k])S.days[k]=blank(); var d=S.days[k]; if(!d.p)d.p=[0,0,0,0,0]; if(!d.x)d.x=[]; if(!d.t)d.t=[]; if(typeof d.gt==="string") d.gt = d.gt? [d.gt] : []; if(!d.gt||!d.gt.length&&d.gt!==0) d.gt=d.gt||[]; return d;}
   function load(){try{var r=localStorage.getItem(KEY); if(r){var o=JSON.parse(r); if(o&&o.days)S=o;}}catch(e){}}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast("مش قادر أحفظ على المتصفح ده");}}
   var tt=null;
