@@ -42,7 +42,7 @@
   .ring circle{fill:none;stroke-width:9;stroke-linecap:round}
   .ring .bg{stroke:rgba(255,255,255,.22)}
   .ring .fg{stroke:#ffe08a;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset .6s ease}
-  .ring-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
+  .ring-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
   .ring-label span{font-size:12px;font-weight:700;margin-top:0;align-self:center}
   .hero-stats{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1}
   .hs{flex:1;background:rgba(255,255,255,.14);border-radius:14px;padding:8px 6px;text-align:center;backdrop-filter:blur(2px)}
@@ -179,7 +179,7 @@
       </div>
       <div class="ring">
         <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="ringFg" cx="50" cy="50" r="42"/></svg>
-        <div class="ring-label"><b id="scoreNum">0</b><span>%</span></div>
+        <div class="ring-label"><b id="scoreNum">0%</b></div>
       </div>
     </div>
     <div class="hero-stats">
@@ -471,7 +471,7 @@
   function renderToday(){
     var d = day(todayKey());
     var sc = score(d);
-    $("scoreNum").textContent = sc;
+    $("scoreNum").textContent = sc + "%";
     var ring = $("ringFg");
     ring.style.strokeDashoffset = String(264 - (264*sc/100));
     var stk = streak();
