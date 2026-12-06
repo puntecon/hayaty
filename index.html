@@ -189,21 +189,10 @@
       <div class="card">
         <div class="card-head">
           <span class="ico" style="background:#fee2e2;color:#dc2626">🏋️</span>
-          <div style="flex:1"><h2>الجيم والتمرين</h2><div class="hint" id="g_hint">اختار التمرين</div></div>
+          <div style="flex:1"><h2>الجيم والتمرين</h2><div class="hint" id="g_hint">دوس ✓ لو اتمرنت، واختار نوع التمرين</div></div>
           <button class="check" id="c_g" aria-label="روحت الجيم">✓</button>
         </div>
         <div class="chips" id="g_chips"></div>
-        <div style="display:flex;gap:14px;margin-top:10px">
-          <div style="flex:1">
-            <div class="hint" style="text-align:center">تمارين</div>
-            <div class="stepper"><button data-step="gs:1">+</button><div class="val" id="gs_v">0</div><button data-step="gs:-1">−</button></div>
-          </div>
-          <div style="flex:1">
-            <div class="hint" style="text-align:center">مجموعات</div>
-            <div class="stepper"><button data-step="gset:1">+</button><div class="val" id="gset_v">0</div><button data-step="gset:-1">−</button></div>
-          </div>
-        </div>
-        <div class="stepper" style="margin-top:6px"><button data-step="gr:2">+</button><div class="val" id="gr_v">0</div><div class="unit">تكرار</div><button data-step="gr:-2">−</button></div>
       </div>
 
       <div class="card">
@@ -263,7 +252,7 @@
         </div>
         <div id="n_box" hidden><textarea id="n_t" placeholder="اكتب اللي في دماغك..."></textarea></div>
       </div>
-      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 8</div>
+      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 9</div>
     </section>
 
     <section id="tab-progress" hidden>
@@ -298,7 +287,7 @@
         <textarea id="bk_t" placeholder="النسخة هتظهر هنا. الصق نسخة قديمة واضغط استعادة." style="margin-top:8px"></textarea>
         <button class="btn small" id="bk_restore" style="margin-top:8px">استعادة من النسخة</button>
       </div>
-      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 8</div>
+      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 9</div>
     </section>
 
     <section id="tab-money" hidden>
@@ -320,7 +309,7 @@
         </div>
         <div id="m_days"></div>
       </div>
-      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 8</div>
+      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 9</div>
     </section>
   </main>
 
@@ -451,10 +440,7 @@
       d.g = d.gt.length? 1 : 0;
       save(); renderToday();
     });
-    $("g_hint").textContent = d.gt.length ? ("النهاردة: "+d.gt.join(" + ")) : "اختار التمرين";
-    $("gs_v").textContent=d.gs||0;
-    $("gset_v").textContent=d.gset||0;
-    $("gr_v").textContent=d.gr||0;
+    $("g_hint").textContent = d.gt.length ? ("النهاردة: "+d.gt.join(" + ")) : "دوس ✓ لو اتمرنت، واختار نوع التمرين";
 
     $("s_v").textContent=(Math.round((d.s||0)*10)/10);
     chipRow($("s_chips"), SLEEP, function(it){return d.s===it;}, function(it){
