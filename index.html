@@ -173,6 +173,19 @@
 
       <div class="card">
         <div class="card-head">
+          <span class="ico" style="background:#e0f2fe;color:#0369a1">🌙</span>
+          <div style="flex:1"><h2>دورة الاستعداد لرمضان</h2><div class="hint" id="ram_hint">17 درس</div></div>
+        </div>
+        <div style="height:12px;border-radius:8px;background:#eef2f1;overflow:hidden">
+          <i id="ram_bar" style="display:block;height:100%;width:0%;background:linear-gradient(90deg,#14b8a6,#0f766e);transition:width .4s"></i>
+        </div>
+        <div class="hint" style="display:flex;justify-content:space-between;margin-top:6px"><span id="ram_txt">0 من 17</span><span id="ram_pct">0%</span></div>
+        <div class="chips" id="ram_chips"></div>
+        <button class="btn" id="ram_next" style="width:100%;margin-top:10px">الدرس الجاي</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
           <span class="ico" style="background:#fee2e2;color:#dc2626">🏋️</span>
           <div style="flex:1"><h2>الجيم والتمرين</h2><div class="hint" id="g_hint">اختار التمرين</div></div>
           <button class="check" id="c_g" aria-label="روحت الجيم">✓</button>
@@ -338,7 +351,7 @@
   function keyOf(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
   function todayKey(){return keyOf(new Date());}
   function dayKeyAgo(n){var d=new Date();d.setDate(d.getDate()-n);return keyOf(d);}
-  function blank(){return {q:0,ql:"",e:0,em:15,p:[0,0,0,0,0],r:0,g:0,gt:[],gs:0,gset:0,gr:0,s:0,w:0,m:"",x:[],t:[],n:""};}
+  function blank(){return {q:0,ql:"",e:0,em:15,p:[0,0,0,0,0],r:0,g:0,gt:[],gs:0,gset:0,gr:0,s:0,w:0,m:"",x:[],t:[],n:"",ram:[]};}
   function day(k){k=k||todayKey(); if(!S.days[k])S.days[k]=blank(); var d=S.days[k]; if(!d.p)d.p=[0,0,0,0,0]; if(!d.x)d.x=[]; if(!d.t)d.t=[]; if(typeof d.gt==="string") d.gt = d.gt? [d.gt] : []; if(!d.gt||!d.gt.length&&d.gt!==0) d.gt=d.gt||[]; return d;}
   function load(){try{var r=localStorage.getItem(KEY); if(r){var o=JSON.parse(r); if(o&&o.days)S=o;}}catch(e){}}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast("مش قادر أحفظ على المتصفح ده");}}
@@ -447,6 +460,38 @@
       b.onclick=function(){ d.m=(d.m===m[0]?"":m[0]); save(); renderToday(); };
       md.appendChild(b);
     });
+
+
+    var ramDone = d.ram || [];
+    var rp = Math.round(ramDone.length/17*100);
+    $("ram_bar").style.width = rp + "%";
+    $("ram_txt").textContent = ramDone.length + " من 17";
+    $("ram_pct").textContent = rp + "%";
+    $("ram_hint").textContent = ramDone.length===17 ? "خلصت الدورة كاملة 🎉" : "دوس على الدرس اللي خلصته";
+    var rc = $("ram_chips"); rc.innerHTML = "";
+    for (var li=1; li<=17; li++) {
+      (function(li){
+        var b = document.createElement("button");
+        b.className = "chip" + (ramDone.indexOf(li)>=0 ? " on" : "");
+        b.textContent = ramDone.indexOf(li)>=0 ? ("✔ " + li) : String(li);
+        b.onclick = function(){
+          var ix = d.ram.indexOf(li);
+          if (ix>=0) d.ram.splice(ix,1); else d.ram.push(li);
+          d.ram.sort(function(a,b){return a-b;});
+          save(); renderToday();
+        };
+        rc.appendChild(b);
+      })(li);
+    }
+    var nextL = 1;
+    while (d.ram.indexOf(nextL)>=0 && nextL<=17) nextL++;
+    $("ram_next").textContent = (d.ram.length>=17) ? "خلصت الدورة كاملة 🎉" : ("الدرس الجاي: " + nextL);
+    $("ram_next").onclick = function(){
+      if (d.ram.length>=17) { toast("مبروك، خلصت الـ17 درس"); return; }
+      var el = $("ram_chips").children[nextL-1];
+      if (el) { el.style.outline = "3px solid #14b8a6"; setTimeout(function(){ el.style.outline=""; }, 1500); el.scrollIntoView({behavior:"smooth",block:"center"}); }
+      toast("الدرس " + nextL + " هو اللي بعده");
+    };
 
     chipRow($("x_cats"), CATS, function(it){return X.cat===it;}, function(it){ X.cat=it; renderToday(); });
     $("x_amt").textContent=X.amt;
