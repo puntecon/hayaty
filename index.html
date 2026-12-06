@@ -262,7 +262,7 @@
         </div>
         <div id="n_box" hidden><textarea id="n_t" placeholder="اكتب اللي في دماغك..."></textarea></div>
       </div>
-      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 15</div>
+      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 16</div>
     </section>
 
     <section id="tab-progress" hidden>
@@ -297,7 +297,7 @@
         <textarea id="bk_t" placeholder="النسخة هتظهر هنا. الصق نسخة قديمة واضغط استعادة." style="margin-top:8px"></textarea>
         <button class="btn small" id="bk_restore" style="margin-top:8px">استعادة من النسخة</button>
       </div>
-      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 15</div>
+      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 16</div>
     </section>
 
     <section id="tab-money" hidden>
@@ -319,7 +319,7 @@
         </div>
         <div id="m_days"></div>
       </div>
-      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 15</div>
+      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 16</div>
     </section>
   </main>
 
@@ -527,6 +527,7 @@
 
     chipRow($("x_cats"), CATS, function(it){return X.cat===it;}, function(it){ X.cat=it; renderToday(); });
     $("x_amt").textContent=X.amt;
+    var miEl=$("x_manual"); if(miEl) miEl.value = X.amt ? String(X.amt) : "";
     var xl=$("x_list"); xl.innerHTML="";
     if(!d.x.length) xl.innerHTML='<div class="empty">مفيش مصاريف مسجلة النهاردة</div>';
     d.x.forEach(function(item,i){
@@ -667,7 +668,6 @@
     chipRow($("x_quick"), quick, function(it){return X.amt===it;}, function(it){ X.amt=(X.amt===it?0:it); renderToday(); });
     var mi=$("x_manual");
     if(mi){
-      mi.value = X.amt ? String(X.amt) : "";
       mi.oninput=function(){
         var raw=this.value.replace(/[^0-9.]/g,"");
         var v=parseFloat(raw);
