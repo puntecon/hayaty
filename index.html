@@ -140,6 +140,8 @@
           <div style="flex:1"><h2>ورد القرآن</h2><div class="hint" id="q_hint">دوس على اللي خلصته</div></div>
         </div>
         <div class="chips" id="q_chips"></div>
+        <button class="btn ghost small" id="juz_toggle" style="margin-top:10px">اختار الجزء (1 لـ 30)</button>
+        <div id="juz_box" hidden><div class="chips" id="juz_chips" style="margin-top:8px"></div></div>
       </div>
 
       <div class="card">
@@ -351,7 +353,7 @@
   function keyOf(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
   function todayKey(){return keyOf(new Date());}
   function dayKeyAgo(n){var d=new Date();d.setDate(d.getDate()-n);return keyOf(d);}
-  function blank(){return {q:0,ql:"",e:0,em:15,p:[0,0,0,0,0],r:0,g:0,gt:[],gs:0,gset:0,gr:0,s:0,w:0,m:"",x:[],t:[],n:"",ram:[]};}
+  function blank(){return {q:0,ql:"",e:0,em:15,p:[0,0,0,0,0],r:0,g:0,gt:[],gs:0,gset:0,gr:0,s:0,w:0,m:"",x:[],t:[],n:"",ram:[],qj:0};}
   function day(k){k=k||todayKey(); if(!S.days[k])S.days[k]=blank(); var d=S.days[k]; if(!d.p)d.p=[0,0,0,0,0]; if(!d.x)d.x=[]; if(!d.t)d.t=[]; if(typeof d.gt==="string") d.gt = d.gt? [d.gt] : []; if(!d.gt||!d.gt.length&&d.gt!==0) d.gt=d.gt||[]; return d;}
   function load(){try{var r=localStorage.getItem(KEY); if(r){var o=JSON.parse(r); if(o&&o.days)S=o;}}catch(e){}}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast("مش قادر أحفظ على المتصفح ده");}}
@@ -404,6 +406,23 @@
       save(); renderToday();
     });
     $("q_hint").textContent = d.q ? ("النهاردة: "+d.ql) : "دوس على اللي خلصته";
+
+    var jc = $("juz_chips"); jc.innerHTML = "";
+    for (var jz=1; jz<=30; jz++) {
+      (function(jz){
+        var b = document.createElement("button");
+        b.className = "chip" + (d.qj===jz ? " on" : "");
+        b.textContent = String(jz);
+        b.onclick = function(){
+          if (d.qj===jz) { d.qj=0; d.q=0; d.ql=""; }
+          else { d.qj=jz; d.q=1; d.ql="جزء "+jz; }
+          save(); renderToday();
+        };
+        jc.appendChild(b);
+      })(jz);
+    }
+    $("juz_toggle").textContent = d.qj ? ("الجزء المختار: "+d.qj) : "اختار الجزء (1 لـ 30)";
+    $("juz_toggle").onclick = function(){ var b=$("juz_box"); b.hidden=!b.hidden; };
 
     chipRow($("e_chips"), ENG, function(it){return d.e && d.em===it;}, function(it){
       if(d.e && d.em===it){ d.e=0; } else { d.e=1; d.em=it; }
