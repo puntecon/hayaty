@@ -112,6 +112,10 @@
   .toast.show{opacity:1;transform:translateX(50%) translateY(0)}
   .foot{text-align:center;font-size:11px;color:#9bb0ac;padding:6px 0 18px;font-weight:600}
   .amtrow{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:10px}
+  .amtmanual{display:flex;align-items:center;gap:8px;margin:10px auto 0;max-width:280px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 12px}
+  .amtmanual input{border:0;outline:0;background:transparent;font:inherit;font-weight:800;font-size:17px;color:var(--ink);width:100%;text-align:center;-moz-appearance:textfield}
+  .amtmanual input::-webkit-outer-spin-button,.amtmanual input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .amtmanual span{font-size:13px;font-weight:700;color:var(--muted)}
   .amtrow button{width:46px;height:46px;border-radius:14px;border:none;background:#eef7f4;color:var(--teal);font-size:22px;font-weight:800;cursor:pointer}
   .amtval{font-size:26px;font-weight:800;min-width:92px;text-align:center}
   .amtval small{font-size:12px;font-weight:700;color:var(--muted);display:block;margin-top:-4px}
@@ -235,6 +239,7 @@
           <button id="x_plus">+</button>
         </div>
         <div class="chips" id="x_quick" style="justify-content:center"></div>
+        <div class="amtmanual"><input id="x_manual" type="number" inputmode="numeric" pattern="[0-9]*" min="0" step="1" placeholder="أو اكتب المبلغ بنفسك"><span>جنيه</span></div>
         <button class="btn" id="x_add" style="width:100%;margin-top:10px">ضيف المصروف</button>
         <ul class="list" id="x_list"></ul>
         <div class="total"><span>إجمالي النهاردة</span><b><span id="x_total">0</span> جنيه</b></div>
@@ -257,7 +262,7 @@
         </div>
         <div id="n_box" hidden><textarea id="n_t" placeholder="اكتب اللي في دماغك..."></textarea></div>
       </div>
-      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 13</div>
+      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 14</div>
     </section>
 
     <section id="tab-progress" hidden>
@@ -292,7 +297,7 @@
         <textarea id="bk_t" placeholder="النسخة هتظهر هنا. الصق نسخة قديمة واضغط استعادة." style="margin-top:8px"></textarea>
         <button class="btn small" id="bk_restore" style="margin-top:8px">استعادة من النسخة</button>
       </div>
-      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 13</div>
+      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 14</div>
     </section>
 
     <section id="tab-money" hidden>
@@ -314,7 +319,7 @@
         </div>
         <div id="m_days"></div>
       </div>
-      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 13</div>
+      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 14</div>
     </section>
   </main>
 
@@ -660,6 +665,17 @@
     });
     var quick=[1,2,5,10,20,50,100,200];
     chipRow($("x_quick"), quick, function(it){return X.amt===it;}, function(it){ X.amt=(X.amt===it?0:it); renderToday(); });
+    var mi=$("x_manual");
+    if(mi){
+      if(document.activeElement!==mi) mi.value = X.amt ? String(X.amt) : "";
+      mi.oninput=function(){
+        var raw=this.value.replace(/[^0-9.]/g,"");
+        var v=parseFloat(raw);
+        X.amt = isNaN(v) ? 0 : Math.max(0, Math.round(v*100)/100);
+        $("x_amt").textContent = String(X.amt);
+      };
+      mi.onblur=function(){ renderToday(); };
+    }
     $("x_plus").onclick=function(){ X.amt=(X.amt||0)+5; renderToday(); };
     $("x_minus").onclick=function(){ X.amt=Math.max(0,(X.amt||0)-5); renderToday(); };
     $("x_add").onclick=function(){
