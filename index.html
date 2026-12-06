@@ -257,7 +257,7 @@
         </div>
         <div id="n_box" hidden><textarea id="n_t" placeholder="اكتب اللي في دماغك..."></textarea></div>
       </div>
-      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 11</div>
+      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 12</div>
     </section>
 
     <section id="tab-progress" hidden>
@@ -292,7 +292,7 @@
         <textarea id="bk_t" placeholder="النسخة هتظهر هنا. الصق نسخة قديمة واضغط استعادة." style="margin-top:8px"></textarea>
         <button class="btn small" id="bk_restore" style="margin-top:8px">استعادة من النسخة</button>
       </div>
-      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 11</div>
+      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 12</div>
     </section>
 
     <section id="tab-money" hidden>
@@ -314,7 +314,7 @@
         </div>
         <div id="m_days"></div>
       </div>
-      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 11</div>
+      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 12</div>
     </section>
   </main>
 
@@ -348,8 +348,21 @@
   function todayKey(){return keyOf(new Date());}
   function dayKeyAgo(n){var d=new Date();d.setDate(d.getDate()-n);return keyOf(d);}
   function blank(){return {q:0,ql:"",e:0,em:15,p:[0,0,0,0,0],r:0,g:0,gt:[],gs:0,gset:0,gr:0,s:0,w:0,m:"",x:[],t:[],n:"",ram:[],qj:0};}
-  function day(k){k=k||todayKey(); if(!S.days[k])S.days[k]=blank(); var d=S.days[k]; if(!d.p)d.p=[0,0,0,0,0]; if(!d.x)d.x=[]; if(!d.t)d.t=[]; if(typeof d.gt==="string") d.gt = d.gt? [d.gt] : []; if(!d.gt||!d.gt.length&&d.gt!==0) d.gt=d.gt||[]; return d;}
-  function load(){try{var r=localStorage.getItem(KEY); if(r){var o=JSON.parse(r); if(o&&o.days)S=o;}}catch(e){}}
+  function fixDay(d){
+    if(!d) return blank();
+    var b=blank();
+    for(var k in b){ if(d[k]===undefined || d[k]===null) d[k]=b[k]; }
+    if(!Array.isArray(d.p)) d.p=[0,0,0,0,0];
+    if(!Array.isArray(d.x)) d.x=[];
+    if(!Array.isArray(d.t)) d.t=[];
+    if(!Array.isArray(d.gt)) d.gt = (typeof d.gt==="string"&&d.gt)? [d.gt] : [];
+    if(!Array.isArray(d.ram)) d.ram=[];
+    return d;
+  }
+  function day(k){k=k||todayKey(); if(!S.days[k])S.days[k]=blank(); return fixDay(S.days[k]);}
+  function load(){try{var r=localStorage.getItem(KEY); if(r){var o=JSON.parse(r); if(o&&o.days)S=o;}}catch(e){}
+    try{ if(S&&S.days){ for(var kk in S.days){ S.days[kk]=fixDay(S.days[kk]); } } }catch(e){}
+  }
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast("مش قادر أحفظ على المتصفح ده");}}
   var tt=null;
   function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show");},2200);}
@@ -384,6 +397,9 @@
   }
 
   function renderToday(){
+   try{ renderTodayInner(); }catch(e){ if(window.console)console.error(e); }
+  }
+  function renderTodayInner(){
     var d=day();
     var sc=score(d);
     $("scoreNum").textContent=sc+"%";
@@ -472,7 +488,7 @@
     });
 
 
-    var ramDone = d.ram || [];
+    var ramDone = Array.isArray(d.ram) ? d.ram : (d.ram = []);
     var rp = Math.round(ramDone.length/17*100);
     $("ram_bar").style.width = rp + "%";
     $("ram_txt").textContent = ramDone.length + " من 17";
@@ -485,6 +501,7 @@
         b.className = "chip" + (ramDone.indexOf(li)>=0 ? " on" : "");
         b.textContent = ramDone.indexOf(li)>=0 ? ("✔ " + li) : String(li);
         b.onclick = function(){
+          if(!Array.isArray(d.ram)) d.ram=[];
           var ix = d.ram.indexOf(li);
           if (ix>=0) d.ram.splice(ix,1); else d.ram.push(li);
           d.ram.sort(function(a,b){return a-b;});
@@ -494,10 +511,10 @@
       })(li);
     }
     var nextL = 1;
-    while (d.ram.indexOf(nextL)>=0 && nextL<=17) nextL++;
-    $("ram_next").textContent = (d.ram.length>=17) ? "خلصت الدورة كاملة 🎉" : ("الدرس الجاي: " + nextL);
+    while (ramDone.indexOf(nextL)>=0 && nextL<=17) nextL++;
+    $("ram_next").textContent = (ramDone.length>=17) ? "خلصت الدورة كاملة 🎉" : ("الدرس الجاي: " + nextL);
     $("ram_next").onclick = function(){
-      if (d.ram.length>=17) { toast("مبروك، خلصت الـ17 درس"); return; }
+      if (ramDone.length>=17) { toast("مبروك، خلصت الـ17 درس"); return; }
       var el = $("ram_chips").children[nextL-1];
       if (el) { el.style.outline = "3px solid #14b8a6"; setTimeout(function(){ el.style.outline=""; }, 1500); el.scrollIntoView({behavior:"smooth",block:"center"}); }
       toast("الدرس " + nextL + " هو اللي بعده");
