@@ -257,7 +257,7 @@
         </div>
         <div id="n_box" hidden><textarea id="n_t" placeholder="اكتب اللي في دماغك..."></textarea></div>
       </div>
-      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 12</div>
+      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 13</div>
     </section>
 
     <section id="tab-progress" hidden>
@@ -292,7 +292,7 @@
         <textarea id="bk_t" placeholder="النسخة هتظهر هنا. الصق نسخة قديمة واضغط استعادة." style="margin-top:8px"></textarea>
         <button class="btn small" id="bk_restore" style="margin-top:8px">استعادة من النسخة</button>
       </div>
-      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 12</div>
+      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 13</div>
     </section>
 
     <section id="tab-money" hidden>
@@ -314,7 +314,7 @@
         </div>
         <div id="m_days"></div>
       </div>
-      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 12</div>
+      <div class="foot">بياناتك محفوظة على الجهاز ده بس · الإصدار 13</div>
     </section>
   </main>
 
@@ -658,7 +658,7 @@
         save(); renderToday();
       };
     });
-    var quick=[5,10,20,50,100,200];
+    var quick=[1,2,5,10,20,50,100,200];
     chipRow($("x_quick"), quick, function(it){return X.amt===it;}, function(it){ X.amt=(X.amt===it?0:it); renderToday(); });
     $("x_plus").onclick=function(){ X.amt=(X.amt||0)+5; renderToday(); };
     $("x_minus").onclick=function(){ X.amt=Math.max(0,(X.amt||0)-5); renderToday(); };
